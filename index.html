@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M.D. Service Plumbing — Colorado Springs' trusted local plumbers. 24/7 emergency service, licensed & insured, upfront pricing. Call us today!" />
+  <title>M.D. Service Plumbing | Colorado Springs, CO</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   { DEFAULT: '#1E40AF', light: '#3B82F6', dark: '#1E3A8A' },
+            accent:    { DEFAULT: '#EA580C', light: '#F97316', dark: '#C2410C' },
+            surface:   { DEFAULT: '#F8FAFC', dark: '#0F172A' },
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body:    ['Open Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: #0F172A; }
+    h1, h2, h3, h4, h5 { font-family: 'Poppins', sans-serif; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* Scroll-reveal */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Hero gradient overlay */
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(30,64,175,0.88) 0%, rgba(15,23,42,0.72) 100%);
+    }
+
+    /* Pulse ring on emergency badge */
+    @keyframes ping-slow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0.6; }
+    }
+    .pulse-badge { animation: ping-slow 2s ease-in-out infinite; }
+
+    /* Sticky nav scroll class */
+    #navbar { transition: background 0.3s, box-shadow 0.3s; }
+    #navbar.scrolled { background: rgba(15,23,42,0.97) !important; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+
+    /* Focus ring */
+    :focus-visible { outline: 3px solid #3B82F6; outline-offset: 3px; }
+
+    /* Number counter animation */
+    @keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
+    .stat-num { animation: countUp 0.5s ease forwards; }
+
+    /* Card hover lift */
+    .card-lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card-lift:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(30,64,175,0.15); }
+
+    /* Mobile menu */
+    #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    #mobile-menu.open { max-height: 400px; }
+  </style>
+</head>
+
+<body class="bg-white">
+
+  <!-- ===== SKIP LINK ===== -->
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-accent focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold">
+    Skip to main content
+  </a>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="bg-accent text-white text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 text-center sm:text-left">
+      <span class="font-medium">Colorado Springs & Surrounding Areas</span>
+      <div class="flex items-center gap-4">
+        <a href="tel:+17195550100" class="flex items-center gap-1.5 font-semibold hover:text-orange-100 transition-colors cursor-pointer">
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          (719) 555-0100
+        </a>
+        <span class="hidden sm:inline text-orange-200">|</span>
+        <span class="hidden sm:inline">Mon–Sun: 24/7 Emergency</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-surface-dark" style="top:36px;" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 cursor-pointer" aria-label="M.D. Service Plumbing home">
+          <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center flex-shrink-0">
+            <i data-lucide="droplets" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <div class="text-white font-heading font-bold text-base leading-tight">M.D. Service</div>
+            <div class="text-blue-300 text-xs font-medium tracking-wide">PLUMBING</div>
+          </div>
+        </a>
+
+        <!-- Desktop nav -->
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#services"     class="text-gray-300 hover:text-white text-sm font-medium transition-colors cursor-pointer">Services</a>
+          <a href="#why-us"       class="text-gray-300 hover:text-white text-sm font-medium transition-colors cursor-pointer">Why Us</a>
+          <a href="#testimonials" class="text-gray-300 hover:text-white text-sm font-medium transition-colors cursor-pointer">Reviews</a>
+          <a href="#service-area" class="text-gray-300 hover:text-white text-sm font-medium transition-colors cursor-pointer">Service Area</a>
+          <a href="#contact"      class="text-gray-300 hover:text-white text-sm font-medium transition-colors cursor-pointer">Contact</a>
+          <a href="tel:+17195550100"
+             class="ml-2 bg-accent hover:bg-accent-dark text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            Call Now
+          </a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button id="menu-toggle" aria-controls="mobile-menu" aria-expanded="false"
+                class="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                aria-label="Toggle navigation menu">
+          <i data-lucide="menu" id="icon-open"  class="w-6 h-6"></i>
+          <i data-lucide="x"    id="icon-close" class="w-6 h-6 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden bg-surface-dark border-t border-white/10" role="navigation" aria-label="Mobile navigation">
+      <div class="px-4 pb-4 pt-2 flex flex-col gap-1">
+        <a href="#services"     class="text-gray-300 hover:text-white py-2.5 text-sm font-medium border-b border-white/10 transition-colors cursor-pointer">Services</a>
+        <a href="#why-us"       class="text-gray-300 hover:text-white py-2.5 text-sm font-medium border-b border-white/10 transition-colors cursor-pointer">Why Us</a>
+        <a href="#testimonials" class="text-gray-300 hover:text-white py-2.5 text-sm font-medium border-b border-white/10 transition-colors cursor-pointer">Reviews</a>
+        <a href="#service-area" class="text-gray-300 hover:text-white py-2.5 text-sm font-medium border-b border-white/10 transition-colors cursor-pointer">Service Area</a>
+        <a href="#contact"      class="text-gray-300 hover:text-white py-2.5 text-sm font-medium border-b border-white/10 transition-colors cursor-pointer">Contact</a>
+        <a href="tel:+17195550100" class="mt-2 bg-accent text-white px-4 py-3 rounded-lg text-sm font-semibold text-center transition-colors cursor-pointer flex items-center justify-center gap-2">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          (719) 555-0100
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Spacer for fixed nav -->
+  <div class="h-[88px]"></div>
+
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <section class="relative min-h-[88vh] flex items-center overflow-hidden" aria-label="Hero">
+      <!-- Background image (gradient placeholder — swap for real photo) -->
+      <div class="absolute inset-0 bg-gradient-to-br from-blue-900 via-slate-800 to-slate-900">
+        <!-- Decorative water pipes SVG pattern -->
+        <svg class="absolute inset-0 w-full h-full opacity-5" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+              <path d="M 60 0 L 0 0 0 60" fill="none" stroke="white" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)"/>
+        </svg>
+      </div>
+
+      <!-- Floating accent shapes -->
+      <div class="absolute top-20 right-10 w-64 h-64 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-10 left-10 w-48 h-48 bg-primary-light/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Left: Copy -->
+        <div>
+          <!-- Emergency badge -->
+          <div class="inline-flex items-center gap-2 bg-accent/20 border border-accent/40 text-accent-light rounded-full px-4 py-1.5 text-sm font-semibold mb-6">
+            <span class="w-2 h-2 bg-accent rounded-full pulse-badge inline-block"></span>
+            24/7 Emergency Service Available
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-white leading-tight mb-6">
+            Colorado Springs'<br />
+            <span class="text-accent-light">Trusted</span> Plumbing<br />
+            Experts
+          </h1>
+
+          <p class="text-lg text-slate-300 mb-8 max-w-lg leading-relaxed">
+            From emergency repairs to full installations — M.D. Service Plumbing delivers fast, professional, and affordable plumbing solutions across Colorado Springs and the Pikes Peak region.
+          </p>
+
+          <!-- Trust badges row -->
+          <div class="flex flex-wrap gap-3 mb-8">
+            <div class="flex items-center gap-1.5 bg-white/10 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-green-400"></i>
+              Licensed & Insured
+            </div>
+            <div class="flex items-center gap-1.5 bg-white/10 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
+              <i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400"></i>
+              5-Star Rated
+            </div>
+            <div class="flex items-center gap-1.5 bg-white/10 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-blue-400"></i>
+              Same-Day Service
+            </div>
+            <div class="flex items-center gap-1.5 bg-white/10 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
+              <i data-lucide="tag" class="w-3.5 h-3.5 text-orange-400"></i>
+              Upfront Pricing
+            </div>
+          </div>
+
+          <!-- CTA buttons -->
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="tel:+17195550100"
+               class="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white font-semibold px-6 py-3.5 rounded-xl text-base transition-colors cursor-pointer shadow-lg shadow-orange-900/30">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+              Call (719) 555-0100
+            </a>
+            <a href="#contact"
+               class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-6 py-3.5 rounded-xl text-base transition-colors cursor-pointer">
+              <i data-lucide="message-square" class="w-5 h-5"></i>
+              Get a Free Quote
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Info card -->
+        <div class="hidden lg:block">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-8">
+            <h2 class="text-white font-heading font-bold text-xl mb-6">Why Locals Choose Us</h2>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3 text-slate-200 text-sm">
+                <div class="w-8 h-8 bg-accent/30 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <i data-lucide="zap" class="w-4 h-4 text-accent-light"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Fast Response</div>
+                  <div class="text-slate-300">We arrive within hours — not days. Emergencies handled immediately.</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 text-slate-200 text-sm">
+                <div class="w-8 h-8 bg-green-500/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <i data-lucide="dollar-sign" class="w-4 h-4 text-green-400"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">No Surprise Bills</div>
+                  <div class="text-slate-300">You get a full quote before any work begins. Always.</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 text-slate-200 text-sm">
+                <div class="w-8 h-8 bg-blue-500/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <i data-lucide="award" class="w-4 h-4 text-blue-400"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Satisfaction Guaranteed</div>
+                  <div class="text-slate-300">Every job backed by our workmanship guarantee.</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 text-slate-200 text-sm">
+                <div class="w-8 h-8 bg-purple-500/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-purple-400"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Locally Owned & Operated</div>
+                  <div class="text-slate-300">Colorado Springs born and raised — we care about our community.</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Wave divider -->
+      <div class="absolute bottom-0 left-0 right-0" aria-hidden="true">
+        <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-12">
+          <path d="M0 60 L0 30 Q360 0 720 30 Q1080 60 1440 30 L1440 60 Z" fill="white"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===== STATS BAR ===== -->
+    <section class="bg-white py-12 border-b border-slate-100" aria-label="Statistics">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          <div class="reveal">
+            <div class="text-4xl font-heading font-extrabold text-primary mb-1" data-count="15">15+</div>
+            <div class="text-slate-500 text-sm font-medium">Years in Business</div>
+          </div>
+          <div class="reveal reveal-delay-1">
+            <div class="text-4xl font-heading font-extrabold text-primary mb-1">2,400+</div>
+            <div class="text-slate-500 text-sm font-medium">Jobs Completed</div>
+          </div>
+          <div class="reveal reveal-delay-2">
+            <div class="text-4xl font-heading font-extrabold text-primary mb-1">4.9★</div>
+            <div class="text-slate-500 text-sm font-medium">Average Rating</div>
+          </div>
+          <div class="reveal reveal-delay-3">
+            <div class="text-4xl font-heading font-extrabold text-primary mb-1">&lt;2hr</div>
+            <div class="text-slate-500 text-sm font-medium">Emergency Response</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="py-20 bg-surface" aria-labelledby="services-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14 reveal">
+          <span class="text-accent font-semibold text-sm uppercase tracking-widest">What We Do</span>
+          <h2 id="services-heading" class="text-3xl sm:text-4xl font-heading font-bold text-slate-900 mt-2 mb-4">
+            Full-Service Plumbing Solutions
+          </h2>
+          <p class="text-slate-500 max-w-xl mx-auto leading-relaxed">
+            Whether it's a dripping faucet or a burst pipe — we've got the tools, training, and experience to fix it right the first time.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Service Card component -->
+          <article class="bg-white rounded-2xl p-6 border border-slate-100 card-lift reveal">
+            <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center mb-4">
+              <i data-lucide="flame" class="w-6 h-6 text-red-500"></i>
+            </div>
+            <h3 class="font-heading font-semibold text-slate-900 text-lg mb-2">Emergency Plumbing</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">Burst pipes, severe leaks, sewage backups — we respond around the clock, 365 days a year.</p>
+            <a href="#contact" class="text-accent font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all cursor-pointer">
+              Request Emergency Service <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-slate-100 card-lift reveal reveal-delay-1">
+            <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-4">
+              <i data-lucide="droplets" class="w-6 h-6 text-blue-500"></i>
+            </div>
+            <h3 class="font-heading font-semibold text-slate-900 text-lg mb-2">Drain Cleaning</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">Slow or clogged drains cleared fast with professional hydro-jetting and snaking equipment.</p>
+            <a href="#contact" class="text-accent font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all cursor-pointer">
+              Book Drain Service <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-slate-100 card-lift reveal reveal-delay-2">
+            <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center mb-4">
+              <i data-lucide="thermometer" class="w-6 h-6 text-orange-500"></i>
+            </div>
+            <h3 class="font-heading font-semibold text-slate-900 text-lg mb-2">Water Heater Services</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">Installation, repair, and replacement of tank and tankless water heaters. All major brands serviced.</p>
+            <a href="#contact" class="text-accent font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all cursor-pointer">
+              Get Water Heater Help <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-slate-100 card-lift reveal">
+            <div class="w-12 h-12 bg-teal-50 rounded-xl flex items-center justify-center mb-4">
+              <i data-lucide="search" class="w-6 h-6 text-teal-500"></i>
+            </div>
+            <h3 class="font-heading font-semibold text-slate-900 text-lg mb-2">Leak Detection</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">Advanced equipment to pinpoint hidden leaks behind walls and under slabs — without unnecessary damage.</p>
+            <a href="#contact" class="text-accent font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all cursor-pointer">
+              Find My Leak <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-slate-100 card-lift reveal reveal-delay-1">
+            <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center mb-4">
+              <i data-lucide="wrench" class="w-6 h-6 text-purple-500"></i>
+            </div>
+            <h3 class="font-heading font-semibold text-slate-900 text-lg mb-2">Pipe Repair & Repiping</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">Cracked, corroded, or old pipes replaced with durable materials built to last for decades.</p>
+            <a href="#contact" class="text-accent font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all cursor-pointer">
+              Schedule Inspection <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-slate-100 card-lift reveal reveal-delay-2">
+            <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center mb-4">
+              <i data-lucide="home" class="w-6 h-6 text-green-500"></i>
+            </div>
+            <h3 class="font-heading font-semibold text-slate-900 text-lg mb-2">Bathroom & Kitchen Plumbing</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">Fixture installations, faucet replacements, garbage disposals, and full bathroom remodel plumbing.</p>
+            <a href="#contact" class="text-accent font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all cursor-pointer">
+              Plan My Project <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHY US ===== -->
+    <section id="why-us" class="py-20 bg-primary text-white" aria-labelledby="why-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+          <!-- Left: Heading + badges -->
+          <div class="reveal">
+            <span class="text-blue-300 font-semibold text-sm uppercase tracking-widest">The M.D. Difference</span>
+            <h2 id="why-heading" class="text-3xl sm:text-4xl font-heading font-bold mt-2 mb-6">
+              Plumbers You Can Actually Trust
+            </h2>
+            <p class="text-blue-100 leading-relaxed mb-8">
+              We've built our reputation one job at a time — showing up on time, communicating clearly, and leaving every home cleaner than we found it. That's the M.D. Service promise.
+            </p>
+
+            <!-- Trust credentials -->
+            <div class="grid grid-cols-2 gap-4 mb-8">
+              <div class="bg-white/10 rounded-xl p-4 text-center">
+                <i data-lucide="shield-check" class="w-7 h-7 text-green-400 mx-auto mb-2"></i>
+                <div class="text-sm font-semibold">Fully Licensed</div>
+                <div class="text-blue-200 text-xs mt-1">CO State Plumbing License</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-4 text-center">
+                <i data-lucide="umbrella" class="w-7 h-7 text-blue-300 mx-auto mb-2"></i>
+                <div class="text-sm font-semibold">Fully Insured</div>
+                <div class="text-blue-200 text-xs mt-1">Liability & Workers' Comp</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-4 text-center">
+                <i data-lucide="clock-8" class="w-7 h-7 text-orange-300 mx-auto mb-2"></i>
+                <div class="text-sm font-semibold">24/7 Available</div>
+                <div class="text-blue-200 text-xs mt-1">Including Holidays</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-4 text-center">
+                <i data-lucide="thumbs-up" class="w-7 h-7 text-yellow-400 mx-auto mb-2"></i>
+                <div class="text-sm font-semibold">Satisfaction Guarantee</div>
+                <div class="text-blue-200 text-xs mt-1">We make it right, period</div>
+              </div>
+            </div>
+
+            <a href="tel:+17195550100"
+               class="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-semibold px-6 py-3.5 rounded-xl transition-colors cursor-pointer">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+              Call for a Free Estimate
+            </a>
+          </div>
+
+          <!-- Right: Checklist -->
+          <div class="reveal reveal-delay-2">
+            <div class="bg-white/10 rounded-2xl p-8 border border-white/20">
+              <h3 class="font-heading font-bold text-xl mb-6">Every Service Includes:</h3>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-sm">Free upfront written estimate</div>
+                    <div class="text-blue-200 text-xs mt-0.5">No hidden fees or surprise charges</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-sm">Licensed, background-checked technicians</div>
+                    <div class="text-blue-200 text-xs mt-0.5">Every plumber is vetted and certified</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-sm">Job-site cleanup after every visit</div>
+                    <div class="text-blue-200 text-xs mt-0.5">We leave your home as we found it</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-sm">Workmanship warranty on all repairs</div>
+                    <div class="text-blue-200 text-xs mt-0.5">Our work is built to last</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-sm">Real-time job status updates</div>
+                    <div class="text-blue-200 text-xs mt-0.5">You'll always know what's happening</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-sm">Same-day service, most days</div>
+                    <div class="text-blue-200 text-xs mt-0.5">Because plumbing problems don't wait</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials" class="py-20 bg-white" aria-labelledby="reviews-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14 reveal">
+          <span class="text-accent font-semibold text-sm uppercase tracking-widest">Customer Reviews</span>
+          <h2 id="reviews-heading" class="text-3xl sm:text-4xl font-heading font-bold text-slate-900 mt-2 mb-4">
+            What Colorado Springs Homeowners Say
+          </h2>
+          <div class="flex items-center justify-center gap-1 mb-2">
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-slate-400 text-sm">4.9 out of 5 · 200+ verified reviews</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <blockquote class="bg-surface rounded-2xl p-6 border border-slate-100 card-lift reveal">
+            <div class="flex gap-1 mb-4">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              "Our water heater died on a Sunday night. M.D. Service had a tech at our door within 90 minutes and had us up and running by midnight. Incredible service!"
+            </p>
+            <footer class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">JM</div>
+              <div>
+                <cite class="font-semibold text-slate-900 text-sm not-italic">Jessica M.</cite>
+                <div class="text-slate-400 text-xs">Briargate, Colorado Springs</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-surface rounded-2xl p-6 border border-slate-100 card-lift reveal reveal-delay-1">
+            <div class="flex gap-1 mb-4">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              "Used them for a full bathroom remodel plumbing job. The team was professional, clean, and finished ahead of schedule. Pricing was exactly what they quoted — no surprises."
+            </p>
+            <footer class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">RT</div>
+              <div>
+                <cite class="font-semibold text-slate-900 text-sm not-italic">Robert T.</cite>
+                <div class="text-slate-400 text-xs">Rockrimmon, Colorado Springs</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-surface rounded-2xl p-6 border border-slate-100 card-lift reveal reveal-delay-2">
+            <div class="flex gap-1 mb-4">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              "Found a slab leak and was terrified about the cost. M.D. Service detected it fast with their equipment, explained everything clearly, and fixed it for a very fair price."
+            </p>
+            <footer class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">SL</div>
+              <div>
+                <cite class="font-semibold text-slate-900 text-sm not-italic">Sandra L.</cite>
+                <div class="text-slate-400 text-xs">Fountain Valley, Colorado Springs</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-surface rounded-2xl p-6 border border-slate-100 card-lift reveal">
+            <div class="flex gap-1 mb-4">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              "Called at 6am for a burst pipe in winter. Tech arrived in under an hour and had the water back on before I had to leave for work. True heroes!"
+            </p>
+            <footer class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">DK</div>
+              <div>
+                <cite class="font-semibold text-slate-900 text-sm not-italic">David K.</cite>
+                <div class="text-slate-400 text-xs">Old Colorado City</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-surface rounded-2xl p-6 border border-slate-100 card-lift reveal reveal-delay-1">
+            <div class="flex gap-1 mb-4">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              "Best plumbers we've ever used. They repaired our main line without tearing up the whole yard. Very smart approach and very clean work."
+            </p>
+            <footer class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">AP</div>
+              <div>
+                <cite class="font-semibold text-slate-900 text-sm not-italic">Angela P.</cite>
+                <div class="text-slate-400 text-xs">Stetson Hills, Colorado Springs</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-surface rounded-2xl p-6 border border-slate-100 card-lift reveal reveal-delay-2">
+            <div class="flex gap-1 mb-4">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              "My go-to plumbers for everything. Had them install a new tankless water heater and the savings on my gas bill have already paid for the service calls."
+            </p>
+            <footer class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-rose-600 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">MH</div>
+              <div>
+                <cite class="font-semibold text-slate-900 text-sm not-italic">Mark H.</cite>
+                <div class="text-slate-400 text-xs">Monument, CO</div>
+              </div>
+            </footer>
+          </blockquote>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICE AREA ===== -->
+    <section id="service-area" class="py-20 bg-slate-900 text-white" aria-labelledby="area-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div class="reveal">
+            <span class="text-blue-300 font-semibold text-sm uppercase tracking-widest">Coverage Area</span>
+            <h2 id="area-heading" class="text-3xl sm:text-4xl font-heading font-bold mt-2 mb-4">
+              Proudly Serving the Pikes Peak Region
+            </h2>
+            <p class="text-slate-400 leading-relaxed mb-8">
+              Based in Colorado Springs, we serve homes and businesses throughout El Paso County and surrounding areas. If you're not sure whether we cover your area — just call us.
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 mb-8">
+              <div class="flex items-center gap-2 text-slate-300 text-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent-light flex-shrink-0"></i>
+                Colorado Springs
+              </div>
+              <div class="flex items-center gap-2 text-slate-300 text-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent-light flex-shrink-0"></i>
+                Monument
+              </div>
+              <div class="flex items-center gap-2 text-slate-300 text-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent-light flex-shrink-0"></i>
+                Fountain
+              </div>
+              <div class="flex items-center gap-2 text-slate-300 text-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent-light flex-shrink-0"></i>
+                Manitou Springs
+              </div>
+              <div class="flex items-center gap-2 text-slate-300 text-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent-light flex-shrink-0"></i>
+                Black Forest
+              </div>
+              <div class="flex items-center gap-2 text-slate-300 text-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent-light flex-shrink-0"></i>
+                Peyton
+              </div>
+              <div class="flex items-center gap-2 text-slate-300 text-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent-light flex-shrink-0"></i>
+                Woodland Park
+              </div>
+              <div class="flex items-center gap-2 text-slate-300 text-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent-light flex-shrink-0"></i>
+                Security-Widefield
+              </div>
+            </div>
+
+            <a href="tel:+17195550100"
+               class="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-semibold px-6 py-3.5 rounded-xl transition-colors cursor-pointer">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+              Call to Confirm Your Area
+            </a>
+          </div>
+
+          <!-- Map embed placeholder -->
+          <div class="reveal reveal-delay-2">
+            <div class="rounded-2xl overflow-hidden border border-white/10 aspect-video bg-slate-800 flex items-center justify-center">
+              <!-- Replace src with real Google Maps embed for client -->
+              <iframe
+                title="M.D. Service Plumbing service area map"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d197827.3522454832!2d-104.97320515!3d38.83388185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8714a8b28bf84a33%3A0x56808f87dfb50b35!2sColorado%20Springs%2C%20CO!5e0!3m2!1sen!2sus!4v1716000000000!5m2!1sen!2sus"
+                width="100%"
+                height="100%"
+                class="w-full h-full min-h-[300px]"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="py-20 bg-surface" aria-labelledby="faq-heading">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14 reveal">
+          <span class="text-accent font-semibold text-sm uppercase tracking-widest">FAQ</span>
+          <h2 id="faq-heading" class="text-3xl sm:text-4xl font-heading font-bold text-slate-900 mt-2 mb-4">
+            Common Questions
+          </h2>
+        </div>
+
+        <div class="space-y-3 reveal" id="faq-list">
+
+          <div class="faq-item bg-white rounded-xl border border-slate-100 overflow-hidden">
+            <button class="faq-trigger w-full flex items-center justify-between p-5 text-left cursor-pointer hover:bg-slate-50 transition-colors"
+                    aria-expanded="false">
+              <span class="font-heading font-semibold text-slate-900 text-sm pr-4">Do you offer 24/7 emergency plumbing?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform duration-200"></i>
+            </button>
+            <div class="faq-panel hidden px-5 pb-5">
+              <p class="text-slate-500 text-sm leading-relaxed">Yes — 24 hours a day, 7 days a week, including all major holidays. Plumbing emergencies don't keep business hours, and neither do we. Call us anytime at (719) 555-0100.</p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-xl border border-slate-100 overflow-hidden">
+            <button class="faq-trigger w-full flex items-center justify-between p-5 text-left cursor-pointer hover:bg-slate-50 transition-colors"
+                    aria-expanded="false">
+              <span class="font-heading font-semibold text-slate-900 text-sm pr-4">How much does a plumber visit cost?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform duration-200"></i>
+            </button>
+            <div class="faq-panel hidden px-5 pb-5">
+              <p class="text-slate-500 text-sm leading-relaxed">Every job is priced based on the work required. We provide a free, written estimate before any work begins so you always know the cost upfront. No surprise bills — ever.</p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-xl border border-slate-100 overflow-hidden">
+            <button class="faq-trigger w-full flex items-center justify-between p-5 text-left cursor-pointer hover:bg-slate-50 transition-colors"
+                    aria-expanded="false">
+              <span class="font-heading font-semibold text-slate-900 text-sm pr-4">Are your plumbers licensed and insured?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform duration-200"></i>
+            </button>
+            <div class="faq-panel hidden px-5 pb-5">
+              <p class="text-slate-500 text-sm leading-relaxed">Absolutely. M.D. Service Plumbing holds a valid Colorado State plumbing license and carries full liability insurance and workers' compensation coverage. We can provide proof of insurance upon request.</p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-xl border border-slate-100 overflow-hidden">
+            <button class="faq-trigger w-full flex items-center justify-between p-5 text-left cursor-pointer hover:bg-slate-50 transition-colors"
+                    aria-expanded="false">
+              <span class="font-heading font-semibold text-slate-900 text-sm pr-4">How soon can you get to my home?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform duration-200"></i>
+            </button>
+            <div class="faq-panel hidden px-5 pb-5">
+              <p class="text-slate-500 text-sm leading-relaxed">For emergencies, we aim to be on-site within 2 hours or less. For non-emergency appointments, same-day and next-day slots are typically available. Call us and we'll find the earliest time that works for you.</p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-xl border border-slate-100 overflow-hidden">
+            <button class="faq-trigger w-full flex items-center justify-between p-5 text-left cursor-pointer hover:bg-slate-50 transition-colors"
+                    aria-expanded="false">
+              <span class="font-heading font-semibold text-slate-900 text-sm pr-4">Do you guarantee your work?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform duration-200"></i>
+            </button>
+            <div class="faq-panel hidden px-5 pb-5">
+              <p class="text-slate-500 text-sm leading-relaxed">Yes. All labor and workmanship is guaranteed. If something we repaired fails within the warranty period, we'll come back and make it right at no additional charge.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="py-20 bg-white" aria-labelledby="contact-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16">
+
+          <!-- Contact info -->
+          <div class="reveal">
+            <span class="text-accent font-semibold text-sm uppercase tracking-widest">Get In Touch</span>
+            <h2 id="contact-heading" class="text-3xl sm:text-4xl font-heading font-bold text-slate-900 mt-2 mb-4">
+              Ready to Get Started?
+            </h2>
+            <p class="text-slate-500 leading-relaxed mb-8">
+              Fill out the form and we'll get back to you within 1 hour during business hours — or call us directly for immediate assistance.
+            </p>
+
+            <div class="space-y-5">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5 text-primary"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400 font-medium uppercase tracking-wide mb-0.5">Phone</div>
+                  <a href="tel:+17195550100" class="text-slate-900 font-semibold hover:text-primary transition-colors cursor-pointer">(719) 555-0100</a>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5 text-primary"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400 font-medium uppercase tracking-wide mb-0.5">Email</div>
+                  <a href="mailto:info@mdserviceplumbing.com" class="text-slate-900 font-semibold hover:text-primary transition-colors cursor-pointer">info@mdserviceplumbing.com</a>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5 text-primary"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400 font-medium uppercase tracking-wide mb-0.5">Location</div>
+                  <div class="text-slate-900 font-semibold">Colorado Springs, CO 80901</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="clock" class="w-5 h-5 text-primary"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400 font-medium uppercase tracking-wide mb-0.5">Hours</div>
+                  <div class="text-slate-900 font-semibold">24/7 Emergency Available</div>
+                  <div class="text-slate-400 text-xs">Office: Mon–Fri 7am–6pm</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact form -->
+          <div class="reveal reveal-delay-2">
+            <form id="contact-form" class="bg-surface rounded-2xl p-8 border border-slate-100" novalidate aria-label="Contact form">
+              <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                  <label for="first-name" class="block text-sm font-medium text-slate-700 mb-1.5">
+                    First Name <span class="text-red-500" aria-label="required">*</span>
+                  </label>
+                  <input type="text" id="first-name" name="first-name" required autocomplete="given-name"
+                         class="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-colors"
+                         placeholder="Jane" />
+                  <p class="text-red-500 text-xs mt-1 hidden" id="first-name-error" role="alert">Please enter your first name.</p>
+                </div>
+                <div>
+                  <label for="last-name" class="block text-sm font-medium text-slate-700 mb-1.5">
+                    Last Name <span class="text-red-500" aria-label="required">*</span>
+                  </label>
+                  <input type="text" id="last-name" name="last-name" required autocomplete="family-name"
+                         class="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-colors"
+                         placeholder="Doe" />
+                  <p class="text-red-500 text-xs mt-1 hidden" id="last-name-error" role="alert">Please enter your last name.</p>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="phone" class="block text-sm font-medium text-slate-700 mb-1.5">
+                  Phone Number <span class="text-red-500" aria-label="required">*</span>
+                </label>
+                <input type="tel" id="phone" name="phone" required autocomplete="tel"
+                       class="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-colors"
+                       placeholder="(719) 555-0000" />
+                <p class="text-red-500 text-xs mt-1 hidden" id="phone-error" role="alert">Please enter a valid phone number.</p>
+              </div>
+
+              <div class="mb-4">
+                <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5">Email Address</label>
+                <input type="email" id="email" name="email" autocomplete="email"
+                       class="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-colors"
+                       placeholder="jane@example.com" />
+              </div>
+
+              <div class="mb-4">
+                <label for="service" class="block text-sm font-medium text-slate-700 mb-1.5">
+                  Service Needed <span class="text-red-500" aria-label="required">*</span>
+                </label>
+                <select id="service" name="service" required
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-colors cursor-pointer bg-white">
+                  <option value="" disabled selected>Select a service…</option>
+                  <option value="emergency">Emergency Plumbing</option>
+                  <option value="drain">Drain Cleaning</option>
+                  <option value="water-heater">Water Heater Service</option>
+                  <option value="leak">Leak Detection</option>
+                  <option value="pipe">Pipe Repair / Repiping</option>
+                  <option value="bathroom-kitchen">Bathroom / Kitchen Plumbing</option>
+                  <option value="other">Other / Not Sure</option>
+                </select>
+                <p class="text-red-500 text-xs mt-1 hidden" id="service-error" role="alert">Please select a service.</p>
+              </div>
+
+              <div class="mb-6">
+                <label for="message" class="block text-sm font-medium text-slate-700 mb-1.5">Tell Us More</label>
+                <textarea id="message" name="message" rows="4"
+                          class="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-colors resize-none"
+                          placeholder="Describe what you're experiencing or what you need help with…"></textarea>
+              </div>
+
+              <!-- Success message (hidden by default) -->
+              <div id="form-success" class="hidden mb-4 bg-green-50 border border-green-200 text-green-800 rounded-lg p-4 text-sm font-medium" role="alert">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                  Message sent! We'll follow up within 1 hour.
+                </div>
+              </div>
+
+              <button type="submit" id="submit-btn"
+                      class="w-full bg-accent hover:bg-accent-dark text-white font-semibold px-6 py-3.5 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-2 text-base">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                Send Message
+              </button>
+
+              <p class="text-center text-slate-400 text-xs mt-4">
+                Or call us directly: <a href="tel:+17195550100" class="text-primary font-semibold hover:underline cursor-pointer">(719) 555-0100</a>
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA BANNER ===== -->
+    <section class="bg-accent py-16" aria-label="Emergency call to action">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+        <h2 class="text-3xl sm:text-4xl font-heading font-bold text-white mb-4">
+          Plumbing Emergency? Don't Wait.
+        </h2>
+        <p class="text-orange-100 text-lg mb-8">
+          Our team is standing by 24/7. Call now for immediate assistance anywhere in the Pikes Peak region.
+        </p>
+        <a href="tel:+17195550100"
+           class="inline-flex items-center gap-3 bg-white text-accent font-bold px-8 py-4 rounded-xl text-lg hover:bg-orange-50 transition-colors cursor-pointer shadow-xl">
+          <i data-lucide="phone" class="w-6 h-6"></i>
+          (719) 555-0100
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-slate-950 text-slate-400 pt-16 pb-8" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center flex-shrink-0">
+              <i data-lucide="droplets" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <div class="text-white font-heading font-bold text-base leading-tight">M.D. Service</div>
+              <div class="text-blue-400 text-xs font-medium tracking-wide">PLUMBING</div>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed mb-4">
+            Colorado Springs' locally owned and operated plumbing experts. Licensed, insured, and available 24/7.
+          </p>
+          <a href="tel:+17195550100" class="text-accent-light font-semibold text-sm hover:text-accent transition-colors cursor-pointer">
+            (719) 555-0100
+          </a>
+        </div>
+
+        <!-- Services links -->
+        <div>
+          <h3 class="text-white font-heading font-semibold text-sm mb-4 uppercase tracking-wide">Services</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#services" class="hover:text-white transition-colors cursor-pointer">Emergency Plumbing</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors cursor-pointer">Drain Cleaning</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors cursor-pointer">Water Heater Service</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors cursor-pointer">Leak Detection</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors cursor-pointer">Pipe Repair & Repiping</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors cursor-pointer">Bathroom & Kitchen</a></li>
+          </ul>
+        </div>
+
+        <!-- Company links -->
+        <div>
+          <h3 class="text-white font-heading font-semibold text-sm mb-4 uppercase tracking-wide">Company</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#why-us"       class="hover:text-white transition-colors cursor-pointer">About Us</a></li>
+            <li><a href="#testimonials" class="hover:text-white transition-colors cursor-pointer">Customer Reviews</a></li>
+            <li><a href="#service-area" class="hover:text-white transition-colors cursor-pointer">Service Area</a></li>
+            <li><a href="#contact"      class="hover:text-white transition-colors cursor-pointer">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact info -->
+        <div>
+          <h3 class="text-white font-heading font-semibold text-sm mb-4 uppercase tracking-wide">Contact</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-accent-light mt-0.5 flex-shrink-0"></i>
+              <a href="tel:+17195550100" class="hover:text-white transition-colors cursor-pointer">(719) 555-0100</a>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-accent-light mt-0.5 flex-shrink-0"></i>
+              <a href="mailto:info@mdserviceplumbing.com" class="hover:text-white transition-colors cursor-pointer break-all">info@mdserviceplumbing.com</a>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-accent-light mt-0.5 flex-shrink-0"></i>
+              <span>Colorado Springs, CO 80901</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-accent-light mt-0.5 flex-shrink-0"></i>
+              <span>24/7 Emergency Available</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+        <p>&copy; <span id="footer-year"></span> M.D. Service Plumbing. All rights reserved.</p>
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-green-500"></i>
+          <span>Licensed · Insured · Colorado Springs, CO</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING CALL BUTTON (mobile) ===== -->
+  <a href="tel:+17195550100"
+     class="fixed bottom-6 right-6 z-50 md:hidden bg-accent text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:bg-accent-dark transition-colors cursor-pointer"
+     aria-label="Call M.D. Service Plumbing">
+    <i data-lucide="phone" class="w-6 h-6"></i>
+  </a>
+
+  <script>
+    // Init Lucide icons
+    lucide.createIcons();
+
+    // Footer year
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ---- Mobile menu toggle ----
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen   = document.getElementById('icon-open');
+    const iconClose  = document.getElementById('icon-close');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    });
+
+    // Close mobile menu on nav link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // ---- Sticky navbar scroll ----
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // ---- Scroll reveal ----
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ---- FAQ accordion ----
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item   = trigger.closest('.faq-item');
+        const panel  = item.querySelector('.faq-panel');
+        const icon   = item.querySelector('.faq-icon');
+        const isOpen = !panel.classList.contains('hidden');
+
+        // Close all
+        document.querySelectorAll('.faq-panel').forEach(p => p.classList.add('hidden'));
+        document.querySelectorAll('.faq-trigger').forEach(t => t.setAttribute('aria-expanded', 'false'));
+        document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = '');
+
+        if (!isOpen) {
+          panel.classList.remove('hidden');
+          trigger.setAttribute('aria-expanded', 'true');
+          icon.style.transform = 'rotate(180deg)';
+        }
+      });
+    });
+
+    // ---- Contact form validation ----
+    const form = document.getElementById('contact-form');
+
+    function showError(id, show) {
+      document.getElementById(id).classList.toggle('hidden', !show);
+    }
+
+    function validateField(input, errorId, testFn) {
+      const valid = testFn(input.value.trim());
+      showError(errorId, !valid);
+      input.classList.toggle('border-red-400', !valid);
+      return valid;
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const firstName = document.getElementById('first-name');
+      const lastName  = document.getElementById('last-name');
+      const phone     = document.getElementById('phone');
+      const service   = document.getElementById('service');
+
+      const v1 = validateField(firstName, 'first-name-error', v => v.length > 0);
+      const v2 = validateField(lastName,  'last-name-error',  v => v.length > 0);
+      const v3 = validateField(phone,     'phone-error',      v => /[\d\s\-().+]{7,}/.test(v));
+      const v4 = validateField(service,   'service-error',    v => v.length > 0);
+
+      if (!v1 || !v2 || !v3 || !v4) return;
+
+      // Simulate submission
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg> Sending…';
+
+      setTimeout(() => {
+        form.reset();
+        btn.disabled = false;
+        btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message';
+        document.getElementById('form-success').classList.remove('hidden');
+        setTimeout(() => document.getElementById('form-success').classList.add('hidden'), 5000);
+        lucide.createIcons();
+      }, 1500);
+    });
+
+    // Inline blur validation
+    ['first-name', 'last-name', 'phone', 'service'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('blur', () => {
+        if (el.value.trim()) {
+          showError(id + '-error', false);
+          el.classList.remove('border-red-400');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
